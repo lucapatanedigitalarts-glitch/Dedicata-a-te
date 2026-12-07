@@ -3,15 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#003366">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dedicata a Te">
     <title>Gestore Carta "Dedicata a Te"</title>
+
+    <!-- Icona SVG inline (favicon e apple-touch-icon) -->
+    <link id="faviconSvg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23003366'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23FFCC00' stroke-width='12'/%3E%3Crect x='84' y='136' width='344' height='220' rx='26' fill='%23FFCC00'/%3E%3Crect x='84' y='182' width='344' height='36' fill='%23002244'/%3E%3Crect x='116' y='254' width='76' height='54' rx='10' fill='%23003366'/%3E%3Cpath d='M224 276h156' stroke='%23003366' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M224 308h104' stroke='%23003366' stroke-width='14' stroke-linecap='round'/%3E%3Ctext x='256' y='430' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='44' fill='%23FFCC00'%3EDEDICATA A TE%3C/text%3E%3C/svg%3E">
+    <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23003366'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23FFCC00' stroke-width='12'/%3E%3Crect x='84' y='136' width='344' height='220' rx='26' fill='%23FFCC00'/%3E%3Crect x='84' y='182' width='344' height='36' fill='%23002244'/%3E%3Crect x='116' y='254' width='76' height='54' rx='10' fill='%23003366'/%3E%3Cpath d='M224 276h156' stroke='%23003366' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M224 308h104' stroke='%23003366' stroke-width='14' stroke-linecap='round'/%3E%3Ctext x='256' y='430' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='44' fill='%23FFCC00'%3EDEDICATA A TE%3C/text%3E%3C/svg%3E">
+
+    <!-- Manifest PWA generato dinamicamente via JS -->
+    <link id="pwaManifestLink" rel="manifest" href="">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js per il grafico del saldo -->
+    <!-- Chart.js per la ripartizione del saldo -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Inter Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
@@ -26,18 +39,18 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
                     }
                 }
             }
-        }
+        };
     </script>
+
     <style>
         body {
             font-family: 'Inter', sans-serif;
             background-color: #F4F7FA;
         }
-        /* Custom scrollbar per la tabella e liste */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -58,424 +71,567 @@
 <body class="text-slate-800 min-h-screen flex flex-col justify-between">
 
     <!-- HEADER / NAVBAR -->
-    <header class="bg-poste-blue text-white shadow-md border-b-4 border-poste-yellow sticky top-0 z-50">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="bg-poste-yellow text-poste-blue font-bold p-2 rounded-lg flex items-center justify-center shadow">
-                    <i data-lucide="credit-card" class="w-6 h-6"></i>
+    <header class="bg-poste-blue text-white shadow-md border-b-4 border-poste-yellow sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
+            <div class="flex items-center space-x-3 min-w-0">
+                <div class="bg-poste-yellow text-poste-blue p-2 rounded-xl flex items-center justify-center shadow flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                        <line x1="2" y1="10" x2="22" y2="10"></line>
+                    </svg>
                 </div>
-                <div>
-                    <h1 class="font-bold text-lg leading-tight">Dedicata a Te</h1>
-                    <p class="text-xs text-slate-300">Gestore Spese Personale</p>
+                <div class="truncate">
+                    <h1 class="font-bold text-lg leading-tight truncate">Dedicata a Te</h1>
+                    <p class="text-xs text-slate-300 truncate">Gestore Spese Personale</p>
                 </div>
             </div>
-            <button onclick="openSettingsModal()" class="flex items-center space-x-1 bg-white/10 hover:bg-white/20 text-white text-xs px-3 py-2 rounded-lg transition duration-200">
-                <i data-lucide="settings" class="w-4 h-4"></i>
-                <span class="hidden sm:inline">Impostazioni</span>
+
+            <button onclick="openSettingsModal()" class="flex items-center space-x-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-medium px-3 py-2 rounded-xl transition duration-200 flex-shrink-0">
+                <i data-lucide="settings" class="w-4 h-4 text-poste-yellow"></i>
+                <span>Impostazioni &amp; Backup</span>
             </button>
         </div>
     </header>
 
-    <!-- BANNER INFORMATIVO API/POSTAMAT -->
-    <div class="bg-amber-50 border-b border-amber-200 px-4 py-3 text-amber-900">
-        <div class="max-w-4xl mx-auto flex items-start space-x-3">
+    <!-- BANNER INFORMATIVO TRASPARENTE (HTML PULITO, SENZA ASTERISCHI MARKDOWN) -->
+    <div class="bg-amber-50/95 border-b border-amber-200 px-4 py-3 text-amber-950">
+        <div class="max-w-5xl mx-auto flex items-start space-x-3">
             <i data-lucide="info" class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5"></i>
             <div class="text-xs sm:text-sm leading-relaxed">
-                <strong>Nota Importante:</strong> Poste Italiane e INPS non forniscono API pubbliche per la verifica automatica del saldo online. Il saldo reale della tua carta va verificato direttamente presso gli **sportelli Postamat (ATM)**. Questa applicazione serve come **taccuino digitale personalizzato** per annotare acquisti e calcolare il credito residuo stimato.
+                <strong>Nota informativa:</strong> Poste Italiane e INPS non forniscono API pubbliche per la verifica automatica del saldo online. Il saldo reale della tua carta va verificato direttamente presso gli <strong>sportelli Postamat (ATM)</strong>. Questa applicazione funziona come <strong>taccuino digitale personale</strong> per annotare gli acquisti e stimare il credito residuo in tempo reale.
             </div>
         </div>
     </div>
 
+    <!-- AVVISO / MESSAGGIO DI SISTEMA (SOSTITUISCE ALERT) -->
+    <div id="toastBanner" class="max-w-5xl mx-auto w-full px-4 pt-4 hidden">
+        <div id="toastInner" class="rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between shadow-sm border">
+            <div class="flex items-center space-x-2">
+                <i id="toastIcon" data-lucide="check-circle-2" class="w-4 h-4 flex-shrink-0"></i>
+                <span id="toastText"></span>
+            </div>
+            <button onclick="hideToast()" class="ml-3 opacity-70 hover:opacity-100" aria-label="Chiudi avviso">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
     <!-- MAIN CONTENT -->
-    <main class="max-w-4xl mx-auto w-full px-4 py-6 flex-grow space-y-6">
+    <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-grow space-y-6">
 
         <!-- DASHBOARD SALDO & GRAFICO -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            <!-- SCHEDA CARTA DI CREDITO VISUALE -->
-            <div class="md:col-span-2 bg-gradient-to-br from-poste-blue to-poste-darkBlue rounded-2xl p-6 text-white shadow-xl relative overflow-hidden flex flex-col justify-between min-h-[220px]">
-                <!-- Background decoration -->
-                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-poste-yellow/10 rounded-full blur-2xl"></div>
-                <div class="absolute right-10 top-10 w-24 h-24 bg-white/5 rounded-full blur-xl"></div>
-                
-                <div class="flex justify-between items-start z-10">
+
+            <!-- SCHEDA CARTA DI CREDITO -->
+            <div class="md:col-span-2 bg-gradient-to-br from-poste-blue to-poste-darkBlue rounded-2xl p-6 text-white shadow-xl relative overflow-hidden flex flex-col justify-between min-h-[230px]">
+                <div class="absolute -right-12 -bottom-12 w-44 h-44 bg-poste-yellow/15 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute right-10 top-6 w-28 h-28 bg-white/5 rounded-full blur-xl pointer-events-none"></div>
+
+                <div class="flex justify-between items-start gap-2 z-10">
                     <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-poste-yellow bg-poste-yellow/20 px-2 py-1 rounded">Carta Solidale</span>
-                        <h2 class="text-lg font-medium opacity-90 mt-1">Saldo Residuo Stimato</h2>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-poste-yellow bg-poste-yellow/15 border border-poste-yellow/30 px-2.5 py-1 rounded-lg">
+                            Carta Solidale
+                        </span>
+                        <h2 class="text-base sm:text-lg font-medium text-slate-100 mt-2">Saldo Residuo Stimato</h2>
                     </div>
-                    <div class="bg-poste-yellow text-poste-blue font-black px-2.5 py-1 text-xs rounded tracking-widest uppercase">
+                    <div class="bg-poste-yellow text-poste-blue font-black px-3 py-1.5 text-xs rounded-lg tracking-wider uppercase shadow-sm flex-shrink-0">
                         Poste Italiane
                     </div>
                 </div>
 
                 <div class="my-4 z-10">
-                    <div class="text-3xl sm:text-4xl font-extrabold tracking-tight" id="displayBalance">
+                    <div id="displayBalance" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
                         € 0,00
                     </div>
-                    <p class="text-xs text-slate-300 mt-1 flex items-center">
-                        <i data-lucide="calculator" class="w-3.5 h-3.5 mr-1"></i>
-                        Iniziale: <span id="displayInitialBudget" class="font-medium ml-1">€ 0,00</span>
-                    </p>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300 mt-1.5">
+                        <span class="inline-flex items-center">
+                            <i data-lucide="wallet" class="w-3.5 h-3.5 mr-1 text-poste-yellow"></i>
+                            Iniziale/Stimato: <strong id="displayInitialBudget" class="text-white ml-1">€ 0,00</strong>
+                        </span>
+                        <span id="balanceStatusBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                            Disponibilità regolare
+                        </span>
+                    </div>
                 </div>
 
                 <div class="z-10 space-y-2">
                     <div class="flex justify-between text-xs text-slate-200">
-                        <span>Speso: <strong id="displaySpent">€ 0,00</strong></span>
-                        <span id="displayPercentage">0% utilizzato</span>
+                        <span>Speso: <strong id="displaySpent" class="text-poste-yellow">€ 0,00</strong></span>
+                        <span id="displayPercentage">0,0% speso</span>
                     </div>
-                    <!-- Barra di progresso -->
-                    <div class="w-full bg-slate-700/60 rounded-full h-3 overflow-hidden p-0.5 border border-white/10">
+                    <div class="w-full bg-slate-800/80 rounded-full h-3 overflow-hidden p-0.5 border border-white/15">
                         <div id="progressBar" class="bg-poste-yellow h-full rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- GRAFICO A RING (DOUGHNUT) -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col items-center justify-center">
-                <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Ripartizione Saldo</h3>
-                <div class="relative w-36 h-36">
+            <!-- GRAFICO RIPARTIZIONE -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col items-center justify-between">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ripartizione Saldo</h3>
+                <div class="relative w-36 h-36 my-2">
                     <canvas id="budgetChart"></canvas>
                 </div>
-                <div class="flex justify-center space-x-4 mt-3 text-xs">
-                    <div class="flex items-center">
-                        <span class="w-2.5 h-2.5 rounded-full bg-poste-blue mr-1.5"></span> Residuo
+                <div class="w-full space-y-1.5 text-xs border-t border-slate-100 pt-3">
+                    <div class="flex items-center justify-between">
+                        <span class="flex items-center text-slate-600">
+                            <span class="w-2.5 h-2.5 rounded-full bg-poste-blue mr-2"></span>Residuo
+                        </span>
+                        <strong id="legendRemaining" class="text-slate-800">€ 0,00</strong>
                     </div>
-                    <div class="flex items-center">
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 mr-1.5"></span> Speso
+                    <div class="flex items-center justify-between">
+                        <span class="flex items-center text-slate-600">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 mr-2"></span>Speso
+                        </span>
+                        <strong id="legendSpent" class="text-slate-800">€ 0,00</strong>
                     </div>
                 </div>
             </div>
-
         </div>
 
-        <!-- FORM NUOVA SPESA + LISTA TRASPORTI/ALIMENTARI (TAB) -->
+        <!-- INSERIMENTO RAPIDO SPESA + GUIDA BENI AMMESSI -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-            <!-- FORM NUOVA SPESA -->
+            <!-- FORM INSERIMENTO / MODIFICA SPESA -->
             <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-                <div class="flex items-center space-x-2 mb-4 border-b border-slate-100 pb-3">
-                    <i data-lucide="plus-circle" class="w-5 h-5 text-poste-blue"></i>
-                    <h2 class="font-bold text-slate-800">Registra Nuova Spesa</h2>
+                <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+                    <div class="flex items-center space-x-2">
+                        <i id="formModeIcon" data-lucide="plus-circle" class="w-5 h-5 text-poste-blue"></i>
+                        <h2 id="formModeTitle" class="font-bold text-slate-800">Registra Nuova Spesa</h2>
+                    </div>
+                    <button type="button" id="cancelEditBtn" onclick="cancelEditExpense()" class="hidden text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg transition">
+                        Annulla modifica
+                    </button>
                 </div>
 
-                <form id="expenseForm" onsubmit="handleAddExpense(event)" class="space-y-4">
+                <form id="expenseForm" onsubmit="handleSaveExpense(event)" class="space-y-4">
+                    <input type="hidden" id="editingId" value="">
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-medium text-slate-700 mb-1">Importo (€) *</label>
+                            <label for="inputAmount" class="block text-xs font-semibold text-slate-700 mb-1">Importo (€) *</label>
                             <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-medium">€</span>
-                                <input type="number" step="0.01" min="0.01" id="inputAmount" required placeholder="0.00" class="w-full pl-8 pr-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-poste-blue focus:border-poste-blue outline-none text-sm transition">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-semibold">€</span>
+                                <input type="number" step="0.01" min="0.01" id="inputAmount" required placeholder="0,00" class="w-full pl-8 pr-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-poste-blue focus:border-poste-blue outline-none text-sm transition">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-medium text-slate-700 mb-1">Categoria *</label>
-                            <select id="inputCategory" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-poste-blue focus:border-poste-blue outline-none text-sm bg-white transition">
-                                <option value="Alimentari">🛒 Beni alimentari prima necessità</option>
-                                <option value="Carburanti">⛽ Carburanti / Carburante</option>
-                                <option value="Trasporti">🚌 Abbonamento Trasporti Pubblici</option>
+                            <label for="inputCategory" class="block text-xs font-semibold text-slate-700 mb-1">Categoria Ufficiale *</label>
+                            <select id="inputCategory" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-poste-blue focus:border-poste-blue outline-none text-sm bg-white transition">
+                                <option value="Alimentari">🛒 Alimentari (prima necessità)</option>
+                                <option value="Carburante">⛽ Carburante</option>
+                                <option value="Trasporti">🚌 Trasporti</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-medium text-slate-700 mb-1">Negozio / Note</label>
-                            <input type="text" id="inputMerchant" placeholder="es. Esupermercato, Conad, ENI..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-poste-blue focus:border-poste-blue outline-none text-sm transition">
+                            <label for="inputMerchant" class="block text-xs font-semibold text-slate-700 mb-1">Negozio / Esercente</label>
+                            <input type="text" id="inputMerchant" placeholder="Es. Supermercato, Distributore, Azienda TPL..." class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-poste-blue focus:border-poste-blue outline-none text-sm transition">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-medium text-slate-700 mb-1">Data *</label>
-                            <input type="date" id="inputDate" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-poste-blue focus:border-poste-blue outline-none text-sm transition">
+                            <label for="inputDate" class="block text-xs font-semibold text-slate-700 mb-1">Data *</label>
+                            <input type="date" id="inputDate" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-poste-blue focus:border-poste-blue outline-none text-sm transition">
                         </div>
                     </div>
 
-                    <button type="submit" class="w-full bg-poste-blue hover:bg-poste-darkBlue text-white font-semibold py-2.5 px-4 rounded-lg shadow transition duration-200 flex items-center justify-center space-x-2 text-sm">
-                        <i data-lucide="check" class="w-4 h-4"></i>
-                        <span>Aggiungi Spesa</span>
+                    <button type="submit" id="submitExpenseBtn" class="w-full bg-poste-blue hover:bg-poste-darkBlue text-white font-semibold py-3 px-4 rounded-xl shadow transition duration-200 flex items-center justify-center space-x-2 text-sm">
+                        <i data-lucide="check" class="w-4 h-4 text-poste-yellow"></i>
+                        <span id="submitExpenseLabel">Aggiungi Spesa</span>
                     </button>
                 </form>
             </div>
 
-            <!-- SCHEDA BENI AMMESSI / SEZIONE INFORMATIVA -->
+            <!-- GUIDA INTEGRATA AI BENI AMMESSI -->
             <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center space-x-2 mb-3 border-b border-slate-100 pb-3">
                         <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-600"></i>
-                        <h2 class="font-bold text-slate-800">Beni Ammessi</h2>
+                        <h2 class="font-bold text-slate-800">Guida Beni Ammessi</h2>
                     </div>
-                    <p class="text-xs text-slate-600 mb-3">
-                        La carta è utilizzabile esclusivamente per beni alimentari di prima necessità, carburante e trasporti.
+                    <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                        Secondo il decreto della misura, la carta è utilizzabile presso gli esercizi aderenti per:
                     </p>
 
-                    <div class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs">
-                        <div class="p-2 bg-slate-50 rounded-lg border border-slate-100">
-                            <span class="font-semibold text-slate-800">✅ Generi Alimentari:</span>
-                            <p class="text-slate-500 text-[11px] mt-0.5">Carne, pesce fresco, latte, formaggi, uova, olio, pane, pasta, riso, ortaggi, frutta, conserve, prodotti per l'infanzia.</p>
+                    <div class="space-y-2.5 max-h-56 overflow-y-auto pr-1 text-xs">
+                        <div class="p-2.5 bg-emerald-50/70 rounded-xl border border-emerald-100">
+                            <span class="font-bold text-emerald-900 block">🛒 Generi alimentari di prima necessità</span>
+                            <p class="text-slate-600 text-[11px] mt-0.5 leading-snug">
+                                Carni e pesci freschi/congelati, latte e derivati, uova, oli d'oliva e di semi, pane e prodotti da forno, pasta, riso, cereali, farine, ortaggi e frutta, conserve, prodotti per l'infanzia, acqua minerale.
+                            </p>
                         </div>
-                        <div class="p-2 bg-slate-50 rounded-lg border border-slate-100">
-                            <span class="font-semibold text-slate-800">⛽ Carburanti:</span>
-                            <p class="text-slate-500 text-[11px] mt-0.5">Rifornimenti presso distributori di carburante aderenti.</p>
+                        <div class="p-2.5 bg-amber-50/70 rounded-xl border border-amber-100">
+                            <span class="font-bold text-amber-900 block">⛽ Carburante</span>
+                            <p class="text-slate-600 text-[11px] mt-0.5 leading-snug">
+                                Rifornimenti di carburante per autotrazione presso gli impianti di distribuzione aderenti.
+                            </p>
                         </div>
-                        <div class="p-2 bg-slate-50 rounded-lg border border-slate-100">
-                            <span class="font-semibold text-slate-800">🚌 Trasporti:</span>
-                            <p class="text-slate-500 text-[11px] mt-0.5">Abbonamenti per il trasporto pubblico locale.</p>
+                        <div class="p-2.5 bg-blue-50/70 rounded-xl border border-blue-100">
+                            <span class="font-bold text-blue-900 block">🚌 Trasporti</span>
+                            <p class="text-slate-600 text-[11px] mt-0.5 leading-snug">
+                                Abbonamenti ai servizi di trasporto pubblico locale (autobus, metro, treni regionali/pendolari).
+                            </p>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-amber-700 flex items-center">
-                    <i data-lucide="alert-triangle" class="w-4 h-4 mr-1.5 flex-shrink-0"></i>
-                    <span>Esclusi: Alcolici, tabacco e farmaci.</span>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-red-700 bg-red-50/70 px-3 py-2 rounded-xl flex items-start">
+                    <i data-lucide="alert-triangle" class="w-4 h-4 mr-1.5 flex-shrink-0 mt-0.5"></i>
+                    <span>Non ammessi: bevande alcoliche, tabacchi, giochi/scommesse e beni non previsti dal decreto.</span>
                 </div>
             </div>
-
         </div>
 
-        <!-- STORICO TRANSAZIONI CON FILTRI -->
+        <!-- STORICO MOVIMENTI -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center space-x-2">
                     <i data-lucide="receipt" class="w-5 h-5 text-poste-blue"></i>
                     <h2 class="font-bold text-slate-800">Storico Movimenti</h2>
-                    <span id="transactionCount" class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full font-medium">0</span>
+                    <span id="transactionCount" class="bg-slate-100 text-slate-700 text-xs px-2.5 py-0.5 rounded-full font-semibold">0</span>
                 </div>
 
-                <!-- Filtri -->
                 <div class="flex items-center space-x-2">
-                    <label for="filterCategory" class="text-xs text-slate-500 font-medium whitespace-nowrap">Filtra:</label>
-                    <select id="filterCategory" onchange="renderTransactions()" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs bg-white outline-none focus:ring-2 focus:ring-poste-blue">
+                    <label for="filterCategory" class="text-xs text-slate-500 font-medium whitespace-nowrap">Filtra categoria:</label>
+                    <select id="filterCategory" onchange="renderTransactions()" class="px-3 py-1.5 border border-slate-300 rounded-xl text-xs bg-white outline-none focus:ring-2 focus:ring-poste-blue">
                         <option value="ALL">Tutte le categorie</option>
                         <option value="Alimentari">🛒 Alimentari</option>
-                        <option value="Carburanti">⛽ Carburanti</option>
+                        <option value="Carburante">⛽ Carburante</option>
                         <option value="Trasporti">🚌 Trasporti</option>
                     </select>
                 </div>
             </div>
 
-            <!-- TABELLA SPESE -->
-    <!-- MODALE IMPOSTAZIONI SALDO E BACKUP -->
-    <div id="settingsModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4 border-b border-slate-100 pb-3">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                            <th class="py-3 px-4">Data</th>
+                            <th class="py-3 px-4">Categoria</th>
+                            <th class="py-3 px-4">Negozio / Note</th>
+                            <th class="py-3 px-4 text-right">Importo</th>
+                            <th class="py-3 px-4 text-center">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionList" class="divide-y divide-slate-100 text-sm"></tbody>
+                </table>
+            </div>
+
+            <div id="emptyState" class="hidden py-10 px-4 text-center">
+                <i data-lucide="inbox" class="w-9 h-9 text-slate-300 mx-auto mb-2"></i>
+                <p class="text-sm font-medium text-slate-600">Nessun movimento registrato per il filtro selezionato.</p>
+                <p class="text-xs text-slate-400 mt-1">Usa il modulo in alto per aggiungere una nuova spesa.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>Gestore manuale per Carta "Dedicata a Te" • Dati salvati in locale sul dispositivo</span>
+            <span>Verifica sempre il saldo reale su sportello Postamat</span>
+        </div>
+    </footer>
+
+    <!-- MODALE IMPOSTAZIONI, BACKUP & ICONA -->
+    <div id="settingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
                 <h3 class="font-bold text-slate-800 text-lg flex items-center">
                     <i data-lucide="sliders" class="w-5 h-5 mr-2 text-poste-blue"></i>
-                    Impostazioni & Backup
+                    Impostazioni &amp; Backup
                 </h3>
-                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600">
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg" aria-label="Chiudi">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <!-- SEZIONE 1: CONFIGURAZIONE SALDO -->
-            <div class="mb-6">
-                <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">1. Saldo Iniziale</h4>
-                <p class="text-xs text-slate-600 mb-3">
-                    Imposta il saldo iniziale accreditato sulla tua carta dall'INPS/Comune.
+            <!-- 1. SALDO INIZIALE / STIMATO -->
+            <div>
+                <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">1. Saldo Iniziale / Stimato</h4>
+                <p class="text-xs text-slate-500 mb-2.5">
+                    Imposta l'importo iniziale o il saldo verificato allo sportello Postamat da cui calcolare le spese successive.
                 </p>
-
-                <form onsubmit="handleSaveBudget(event)" class="space-y-3">
-                    <div>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-medium text-sm">€</span>
-                            <input type="number" step="0.01" min="0" id="inputInitialBudget" required class="w-full pl-8 pr-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-poste-blue outline-none text-sm">
-                        </div>
+                <form onsubmit="handleSaveBudget(event)" class="space-y-2.5">
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-semibold text-sm">€</span>
+                        <input type="number" step="0.01" min="0" id="inputInitialBudget" required class="w-full pl-8 pr-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-poste-blue outline-none text-sm">
                     </div>
-                    <button type="submit" class="w-full py-2 bg-poste-blue hover:bg-poste-darkBlue text-white rounded-lg text-xs font-medium shadow transition">
-                        Aggiorna Saldo Iniziale
+                    <button type="submit" class="w-full py-2.5 bg-poste-blue hover:bg-poste-darkBlue text-white rounded-xl text-xs font-semibold shadow transition">
+                        Salva Saldo Iniziale
                     </button>
                 </form>
             </div>
 
-            <hr class="border-slate-100 my-4" />
+            <hr class="border-slate-100">
 
-            <!-- SEZIONE 2: BACKUP ED ESPORTAZIONE -->
-            <div class="space-y-4">
-                <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">2. Salva e Ripristina Dati</h4>
-                
-                <p class="text-xs text-slate-600">
-                    Scarica una copia di sicurezza delle tue spese o esporta il report da aprire su Excel.
+            <!-- 2. BACKUP JSON & CSV -->
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">2. Esporta e Ripristina Dati</h4>
+                <p class="text-xs text-slate-500">
+                    Salva una copia JSON per ripristinare tutto in futuro oppure esporta un CSV per fogli di calcolo.
                 </p>
 
-                <div class="grid grid-cols-2 gap-2">
-                    <button onclick="exportBackupJSON()" class="flex items-center justify-center space-x-1.5 p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="exportBackupJSON()" class="flex items-center justify-center space-x-1.5 p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-semibold transition">
                         <i data-lucide="download" class="w-4 h-4 text-poste-blue"></i>
                         <span>Esporta JSON</span>
                     </button>
-                    <button onclick="exportCSV()" class="flex items-center justify-center space-x-1.5 p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition">
+                    <button type="button" onclick="exportCSV()" class="flex items-center justify-center space-x-1.5 p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-semibold transition">
                         <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
                         <span>Esporta CSV</span>
                     </button>
                 </div>
 
-                <!-- IMPORTA BACKUP -->
-                <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
-                    <label class="block text-xs font-medium text-slate-700">Ripristina da File Backup (.json)</label>
-                    <input type="file" id="importFileInput" accept=".json" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-poste-blue file:text-white hover:file:bg-poste-darkBlue cursor-pointer">
-                    <button onclick="importBackupJSON()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-medium shadow transition flex items-center justify-center space-x-1 mt-2">
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                    <label for="importFileInput" class="block text-xs font-semibold text-slate-700">Ripristina Backup (.json)</label>
+                    <input type="file" id="importFileInput" accept=".json,application/json" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-poste-blue file:text-white hover:file:bg-poste-darkBlue cursor-pointer">
+                    <button type="button" onclick="importBackupJSON()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow transition flex items-center justify-center space-x-1.5">
                         <i data-lucide="upload" class="w-4 h-4"></i>
-                        <span>Carica e Ripristina Dati</span>
+                        <span>Ripristina da File JSON</span>
                     </button>
                 </div>
             </div>
 
-            <div class="flex justify-end pt-4 mt-2 border-t border-slate-100">
-                <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 rounded-lg text-xs font-medium text-slate-700">
+            <hr class="border-slate-100">
+
+            <!-- 3. ICONA APP GIALLO/BLU PER GITHUB / TELEFONO -->
+            <div class="space-y-2.5">
+                <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">3. Icona Dedicata (Giallo / Blu)</h4>
+                <div class="flex items-center space-x-3 p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                    <img id="modalIconPreview" src="" alt="Anteprima icona Dedicata a Te" class="w-12 h-12 rounded-xl shadow flex-shrink-0">
+                    <div class="text-xs text-slate-600 leading-snug">
+                        Icona vettoriale integrata in stile giallo/blu (#FFCC00 / #003366). Puoi scaricarla per caricarla anche su GitHub se desideri.
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="downloadIconSVG()" class="flex items-center justify-center space-x-1.5 p-2 bg-poste-yellow hover:bg-poste-yellowHover text-poste-blue rounded-xl text-xs font-bold transition">
+                        <i data-lucide="image" class="w-4 h-4"></i>
+                        <span>Scarica SVG</span>
+                    </button>
+                    <button type="button" onclick="downloadIconPNG()" class="flex items-center justify-center space-x-1.5 p-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-semibold transition">
+                        <i data-lucide="file-image" class="w-4 h-4 text-poste-yellow"></i>
+                        <span>Scarica PNG 512px</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-2 border-t border-slate-100">
+                <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 rounded-xl text-xs font-semibold text-slate-700 transition">
                     Chiudi
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- LOGICA JAVASCRIPT -->
     <script>
-        // STO DI STATO GLOBALE
+        // Icona SVG in stile giallo (#FFCC00) e blu (#003366) per la Carta "Dedicata a Te"
+        const APP_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#003366"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#FFCC00" stroke-width="12"/>
+  <rect x="84" y="132" width="344" height="224" rx="28" fill="#FFCC00"/>
+  <rect x="84" y="178" width="344" height="38" fill="#002244"/>
+  <rect x="118" y="252" width="78" height="56" rx="10" fill="#003366"/>
+  <line x1="224" y1="274" x2="380" y2="274" stroke="#003366" stroke-width="14" stroke-linecap="round"/>
+  <line x1="224" y1="306" x2="332" y2="306" stroke="#003366" stroke-width="14" stroke-linecap="round"/>
+  <text x="256" y="428" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="42" letter-spacing="1.5" fill="#FFCC00">DEDICATA A TE</text>
+</svg>`;
+
+        const APP_ICON_DATA_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(APP_ICON_SVG);
+
+        // Stato globale salvato su localStorage
         let state = {
             initialBudget: 500.00,
             transactions: []
         };
 
         let chartInstance = null;
+        let toastTimeout = null;
 
-        // INIZIALIZZAZIONE
-        window.onload = function() {
-            // Data default oggi per il form
-            document.getElementById('inputDate').valueAsDate = new Date();
-
-            // Carica dati dal localStorage
+        // Inizializzazione all'avvio della pagina
+        window.addEventListener("DOMContentLoaded", () => {
+            setupPwaAndIcons();
+            document.getElementById("inputDate").valueAsDate = new Date();
             loadData();
-
-            // Inizializza icone Lucide
             lucide.createIcons();
-
-            // Inizializza Grafico
             initChart();
-
-            // Renderizza interfaccia
             updateUI();
-        };
+        });
 
-        // CARICAMENTO ED ELABORAZIONE LOCAL STORAGE
+        // Configura favicon, apple-touch-icon e manifest.json dinamico via Blob URL
+        function setupPwaAndIcons() {
+            const faviconEl = document.getElementById("faviconSvg");
+            const appleIconEl = document.getElementById("appleTouchIcon");
+            const previewEl = document.getElementById("modalIconPreview");
+            const manifestLink = document.getElementById("pwaManifestLink");
+
+            if (faviconEl) faviconEl.href = APP_ICON_DATA_URI;
+            if (appleIconEl) appleIconEl.href = APP_ICON_DATA_URI;
+            if (previewEl) previewEl.src = APP_ICON_DATA_URI;
+
+            try {
+                const manifestObj = {
+                    name: 'Gestore Carta "Dedicata a Te"',
+                    short_name: "Dedicata a Te",
+                    description: "Taccuino digitale personale per stimare saldo e spese della Carta Dedicata a Te.",
+                    start_url: "./",
+                    scope: "./",
+                    display: "standalone",
+                    background_color: "#003366",
+                    theme_color: "#003366",
+                    orientation: "portrait-primary",
+                    icons: [
+                        {
+                            src: APP_ICON_DATA_URI,
+                            sizes: "192x192 512x512 any",
+                            type: "image/svg+xml",
+                            purpose: "any maskable"
+                        }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                if (manifestLink) manifestLink.href = manifestUrl;
+            } catch (err) {
+                console.warn("Impossibile generare il manifest dinamico:", err);
+            }
+        }
+
+        // Caricamento dati da localStorage con gestione errori
         function loadData() {
-            const savedBudget = localStorage.getItem('dedicata_budget');
-            const savedTransactions = localStorage.getItem('dedicata_transactions');
+            try {
+                const savedBudget = localStorage.getItem("dedicata_budget");
+                const savedTransactions = localStorage.getItem("dedicata_transactions");
 
-            if (savedBudget !== null) {
-                state.initialBudget = parseFloat(savedBudget);
-            }
-
-            if (savedTransactions !== null) {
-                try {
-                    state.transactions = JSON.parse(savedTransactions);
-                } catch (e) {
-                    state.transactions = [];
-                }
-            } else {
-                // Esempio iniziale per primi utenti
-                state.transactions = [
-                    {
-                        id: Date.now(),
-                        amount: 45.50,
-                        category: 'Alimentari',
-                        merchant: 'Supermercato Conad',
-                        date: new Date().toISOString().split('T')[0]
+                if (savedBudget !== null) {
+                    const parsedBudget = parseFloat(savedBudget);
+                    if (!Number.isNaN(parsedBudget) && parsedBudget >= 0) {
+                        state.initialBudget = parsedBudget;
                     }
-                ];
-                saveData();
+                }
+
+                if (savedTransactions !== null) {
+                    const parsedTx = JSON.parse(savedTransactions);
+                    if (Array.isArray(parsedTx)) {
+                        // Normalizza vecchia etichetta "Carburanti" in "Carburante" se presente
+                        state.transactions = parsedTx.map(item => ({
+                            id: item.id || Date.now() + Math.random(),
+                            amount: parseFloat(item.amount) || 0,
+                            category: item.category === "Carburanti" ? "Carburante" : (item.category || "Alimentari"),
+                            merchant: typeof item.merchant === "string" ? item.merchant : "",
+                            date: item.date || new Date().toISOString().split("T")[0]
+                        }));
+                    }
+                }
+            } catch (err) {
+                console.error("Errore durante il caricamento dei dati:", err);
+                showToast("Impossibile leggere i dati salvati in locale.", "error");
             }
         }
 
+        // Salvataggio dati su localStorage
         function saveData() {
-            localStorage.setItem('dedicata_budget', state.initialBudget.toFixed(2));
-            localStorage.setItem('dedicata_transactions', JSON.stringify(state.transactions));
+            try {
+                localStorage.setItem("dedicata_budget", state.initialBudget.toFixed(2));
+                localStorage.setItem("dedicata_transactions", JSON.stringify(state.transactions));
+            } catch (err) {
+                console.error("Errore durante il salvataggio:", err);
+                showToast("Spazio di archiviazione locale non disponibile.", "error");
+            }
         }
 
-        // CALCOLI
+        // Calcoli saldo e spese
         function getTotalSpent() {
-            return state.transactions.reduce((acc, curr) => acc + curr.amount, 0);
+            return state.transactions.reduce((acc, item) => acc + (parseFloat(item.amount) || 0), 0);
         }
 
         function getRemainingBalance() {
             return state.initialBudget - getTotalSpent();
         }
 
-        // AGGIORNAMENTO INTERFACCIA
+        // Aggiornamento dashboard e barra di progresso
         function updateUI() {
             const spent = getTotalSpent();
             const remaining = getRemainingBalance();
             const percentSpent = state.initialBudget > 0 ? Math.min((spent / state.initialBudget) * 100, 100) : 0;
 
-            // Formattazione Valuta
-            document.getElementById('displayBalance').innerText = formatCurrency(remaining);
-            document.getElementById('displayInitialBudget').innerText = formatCurrency(state.initialBudget);
-            document.getElementById('displaySpent').innerText = formatCurrency(spent);
-            document.getElementById('displayPercentage').innerText = `${percentSpent.toFixed(1)}% speso`;
+            document.getElementById("displayBalance").textContent = formatCurrency(remaining);
+            document.getElementById("displayInitialBudget").textContent = formatCurrency(state.initialBudget);
+            document.getElementById("displaySpent").textContent = formatCurrency(spent);
+            document.getElementById("displayPercentage").textContent = `${percentSpent.toFixed(1)}% speso`;
+            document.getElementById("legendRemaining").textContent = formatCurrency(Math.max(remaining, 0));
+            document.getElementById("legendSpent").textContent = formatCurrency(spent);
 
-            // ProgressBar
-            const progressBar = document.getElementById('progressBar');
+            const statusBadge = document.getElementById("balanceStatusBadge");
+            const progressBar = document.getElementById("progressBar");
             progressBar.style.width = `${percentSpent}%`;
-            
-            if (percentSpent > 90) {
-                progressBar.className = 'bg-red-500 h-full rounded-full transition-all duration-500';
-            } else if (percentSpent > 65) {
-                progressBar.className = 'bg-amber-400 h-full rounded-full transition-all duration-500';
+
+            if (remaining < 0) {
+                progressBar.className = "bg-red-500 h-full rounded-full transition-all duration-500";
+                statusBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/25 text-red-100 border border-red-400/40";
+                statusBadge.textContent = "Credito stimato esaurito / supera il budget";
+            } else if (percentSpent >= 80) {
+                progressBar.className = "bg-amber-400 h-full rounded-full transition-all duration-500";
+                statusBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30";
+                statusBadge.textContent = "Credito in esaurimento";
             } else {
-                progressBar.className = 'bg-poste-yellow h-full rounded-full transition-all duration-500';
+                progressBar.className = "bg-poste-yellow h-full rounded-full transition-all duration-500";
+                statusBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
+                statusBadge.textContent = "Disponibilità regolare";
             }
 
-            // Tabella Transazioni
             renderTransactions();
-
-            // Aggiorna Grafico
             updateChart(remaining, spent);
         }
 
-        // RENDERIZZA TABELLA
+        // Renderizza elenco movimenti filtrato
         function renderTransactions() {
-            const listEl = document.getElementById('transactionList');
-            const emptyEl = document.getElementById('emptyState');
-            const filterVal = document.getElementById('filterCategory').value;
+            const listEl = document.getElementById("transactionList");
+            const emptyEl = document.getElementById("emptyState");
+            const filterVal = document.getElementById("filterCategory").value;
 
-            // Filtra spese
-            const filtered = state.transactions.filter(t => {
-                if (filterVal === 'ALL') return true;
-                return t.category === filterVal;
-            });
+            const filtered = state.transactions
+                .filter(t => filterVal === "ALL" || t.category === filterVal)
+                .sort((a, b) => new Date(b.date) - new Date(a.date) || b.id - a.id);
 
-            document.getElementById('transactionCount').innerText = filtered.length;
-
-            listEl.innerHTML = '';
+            document.getElementById("transactionCount").textContent = filtered.length;
+            listEl.innerHTML = "";
 
             if (filtered.length === 0) {
-                emptyEl.classList.remove('hidden');
+                emptyEl.classList.remove("hidden");
             } else {
-                emptyEl.classList.add('hidden');
-
-                // Ordina per data decrescente
-                filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+                emptyEl.classList.add("hidden");
 
                 filtered.forEach(t => {
-                    const tr = document.createElement('tr');
-                    tr.className = "hover:bg-slate-50 transition border-b border-slate-100";
+                    const tr = document.createElement("tr");
+                    tr.className = "hover:bg-slate-50/90 transition";
 
-                    let categoryBadge = '';
-                    if (t.category === 'Alimentari') {
-                        categoryBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-800">🛒 Alimentari</span>';
-                    } else if (t.category === 'Carburanti') {
-                        categoryBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-800">⛽ Carburanti</span>';
-                    } else if (t.category === 'Trasporti') {
-                        categoryBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">🚌 Trasporti</span>';
+                    let badgeHtml = "";
+                    if (t.category === "Alimentari") {
+                        badgeHtml = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">🛒 Alimentari</span>';
+                    } else if (t.category === "Carburante") {
+                        badgeHtml = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">⛽ Carburante</span>';
+                    } else {
+                        badgeHtml = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">🚌 Trasporti</span>';
                     }
 
                     tr.innerHTML = `
-                        <td class="py-3 px-4 text-xs font-medium text-slate-600">${formatDate(t.date)}</td>
-                        <td class="py-3 px-4">${categoryBadge}</td>
-                        <td class="py-3 px-4 text-slate-800 text-xs font-medium">${escapeHtml(t.merchant || '-')}</td>
-                        <td class="py-3 px-4 text-right font-bold text-slate-900 text-xs">- ${formatCurrency(t.amount)}</td>
-                        <td class="py-3 px-4 text-center">
-                            <button onclick="deleteTransaction(${t.id})" class="text-slate-400 hover:text-red-500 transition p-1" title="Elimina spesa">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                        <td class="py-3 px-4 text-xs font-medium text-slate-600 whitespace-nowrap">${formatDate(t.date)}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">${badgeHtml}</td>
+                        <td class="py-3 px-4 text-xs font-medium text-slate-800">${escapeHtml(t.merchant || "—")}</td>
+                        <td class="py-3 px-4 text-right text-xs font-bold text-slate-900 whitespace-nowrap">- ${formatCurrency(t.amount)}</td>
+                        <td class="py-3 px-4 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center space-x-1">
+                                <button type="button" onclick="startEditTransaction(${t.id})" class="text-slate-500 hover:text-poste-blue hover:bg-blue-50 p-1.5 rounded-lg transition" title="Modifica spesa" aria-label="Modifica spesa">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" onclick="deleteTransaction(${t.id})" class="text-slate-400 hover:text-red-600 hover:bg-red-50 p-1.5 rounded-lg transition" title="Elimina spesa" aria-label="Elimina spesa">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
                         </td>
                     `;
                     listEl.appendChild(tr);
@@ -485,190 +641,315 @@
             lucide.createIcons();
         }
 
-        // AGGIUNTA TRANSAZIONE
-        function handleAddExpense(event) {
+        // Salvataggio nuova spesa o modifica spesa esistente
+        function handleSaveExpense(event) {
             event.preventDefault();
 
-            const amountInput = document.getElementById('inputAmount');
-            const categoryInput = document.getElementById('inputCategory');
-            const merchantInput = document.getElementById('inputMerchant');
-            const dateInput = document.getElementById('inputDate');
+            const editingIdEl = document.getElementById("editingId");
+            const amountVal = parseFloat(document.getElementById("inputAmount").value);
+            const categoryVal = document.getElementById("inputCategory").value;
+            const merchantVal = document.getElementById("inputMerchant").value.trim();
+            const dateVal = document.getElementById("inputDate").value;
 
-            const newExpense = {
-                id: Date.now(),
-                amount: parseFloat(amountInput.value),
-                category: categoryInput.value,
-                merchant: merchantInput.value.trim(),
-                date: dateInput.value
-            };
+            if (Number.isNaN(amountVal) || amountVal <= 0 || !dateVal) {
+                showToast("Inserisci un importo valido maggiore di zero e una data.", "error");
+                return;
+            }
 
-            state.transactions.push(newExpense);
-            saveData();
-            updateUI();
+            if (editingIdEl.value) {
+                const targetId = Number(editingIdEl.value);
+                state.transactions = state.transactions.map(item =>
+                    item.id === targetId
+                        ? { ...item, amount: amountVal, category: categoryVal, merchant: merchantVal, date: dateVal }
+                        : item
+                );
+                saveData();
+                cancelEditExpense();
+                updateUI();
+                showToast("Spesa aggiornata correttamente.", "success");
+            } else {
+                const newExpense = {
+                    id: Date.now(),
+                    amount: amountVal,
+                    category: categoryVal,
+                    merchant: merchantVal,
+                    date: dateVal
+                };
+                state.transactions.push(newExpense);
+                saveData();
+                updateUI();
 
-            // Resetta modulo salvo data
-            amountInput.value = '';
-            merchantInput.value = '';
+                document.getElementById("inputAmount").value = "";
+                document.getElementById("inputMerchant").value = "";
+                showToast("Nuova spesa registrata.", "success");
+            }
         }
 
-        // ELIMINAZIONE TRANSAZIONE
+        // Carica una spesa nel form per modificarla
+        function startEditTransaction(id) {
+            const tx = state.transactions.find(item => item.id === id);
+            if (!tx) return;
+
+            document.getElementById("editingId").value = String(tx.id);
+            document.getElementById("inputAmount").value = tx.amount.toFixed(2);
+            document.getElementById("inputCategory").value = tx.category;
+            document.getElementById("inputMerchant").value = tx.merchant || "";
+            document.getElementById("inputDate").value = tx.date;
+
+            document.getElementById("formModeTitle").textContent = "Modifica Spesa";
+            document.getElementById("submitExpenseLabel").textContent = "Salva Modifiche";
+            document.getElementById("cancelEditBtn").classList.remove("hidden");
+
+            document.getElementById("expenseForm").scrollIntoView({ behavior: "smooth", block: "center" });
+            document.getElementById("inputAmount").focus();
+        }
+
+        // Annulla la modalità modifica e riporta il form a "Registra Nuova Spesa"
+        function cancelEditExpense() {
+            document.getElementById("editingId").value = "";
+            document.getElementById("inputAmount").value = "";
+            document.getElementById("inputMerchant").value = "";
+            document.getElementById("inputDate").valueAsDate = new Date();
+            document.getElementById("formModeTitle").textContent = "Registra Nuova Spesa";
+            document.getElementById("submitExpenseLabel").textContent = "Aggiungi Spesa";
+            document.getElementById("cancelEditBtn").classList.add("hidden");
+        }
+
+        // Elimina una spesa dallo storico
         function deleteTransaction(id) {
-            state.transactions = state.transactions.filter(t => t.id !== id);
+            if (document.getElementById("editingId").value === String(id)) {
+                cancelEditExpense();
+            }
+            state.transactions = state.transactions.filter(item => item.id !== id);
             saveData();
             updateUI();
+            showToast("Spesa eliminata dallo storico.", "info");
         }
 
-        // GESTIONE MODALE ED IMPOSTAZIONI SALDO
+        // Modale Impostazioni
         function openSettingsModal() {
-            document.getElementById('inputInitialBudget').value = state.initialBudget;
-            document.getElementById('settingsModal').classList.remove('hidden');
+            document.getElementById("inputInitialBudget").value = state.initialBudget.toFixed(2);
+            document.getElementById("settingsModal").classList.remove("hidden");
+            lucide.createIcons();
         }
 
         function closeSettingsModal() {
-            document.getElementById('settingsModal').classList.add('hidden');
+            document.getElementById("settingsModal").classList.add("hidden");
         }
 
         function handleSaveBudget(event) {
             event.preventDefault();
-            const val = parseFloat(document.getElementById('inputInitialBudget').value);
-            if (!isNaN(val) && val >= 0) {
-                state.initialBudget = val;
-                saveData();
-                updateUI();
-                alert('Saldo iniziale aggiornato correttamente!');
-            }
-        }
-
-        // ESPORTAZIONE BACKUP JSON
-        function exportBackupJSON() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
-            const downloadAnchor = document.createElement('a');
-            downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", `backup_dedicata_a_te_${new Date().toISOString().split('T')[0]}.json`);
-            document.body.appendChild(downloadAnchor);
-            downloadAnchor.click();
-            downloadAnchor.remove();
-        }
-
-        // ESPORTAZIONE CSV (PER EXCEL)
-        function exportCSV() {
-            if (state.transactions.length === 0) {
-                alert("Nessuna spesa da esportare.");
+            const val = parseFloat(document.getElementById("inputInitialBudget").value);
+            if (Number.isNaN(val) || val < 0) {
+                showToast("Inserisci un saldo iniziale valido pari o superiore a 0.", "error");
                 return;
             }
-
-            let csvContent = "data:text/csv;charset=utf-8,Data,Categoria,Esercizio,Importo EUR\n";
-            state.transactions.forEach(t => {
-                const row = `"${t.date}","${t.category}","${t.merchant.replace(/"/g, '""')}","${t.amount.toFixed(2)}"`;
-                csvContent += row + "\n";
-            });
-
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `spese_dedicata_a_te_${new Date().toISOString().split('T')[0]}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
+            state.initialBudget = val;
+            saveData();
+            updateUI();
+            closeSettingsModal();
+            showToast("Saldo iniziale aggiornato.", "success");
         }
 
-        // IMPORTAZIONE BACKUP JSON
+        // Esporta backup JSON
+        function exportBackupJSON() {
+            const payload = {
+                app: "Dedicata a Te",
+                exportedAt: new Date().toISOString(),
+                initialBudget: state.initialBudget,
+                transactions: state.transactions
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+            triggerDownload(dataStr, `backup_dedicata_a_te_${todayIso()}.json`);
+            showToast("Backup JSON scaricato.", "success");
+        }
+
+        // Esporta report CSV
+        function exportCSV() {
+            if (state.transactions.length === 0) {
+                showToast("Non ci sono spese da esportare in CSV.", "info");
+                return;
+            }
+            let csv = "Data,Categoria,Negozio,Importo EUR\n";
+            state.transactions.forEach(t => {
+                const safeMerchant = String(t.merchant || "").replace(/"/g, '""');
+                csv += `"${t.date}","${t.category}","${safeMerchant}","${t.amount.toFixed(2)}"\n`;
+            });
+            const uri = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+            triggerDownload(uri, `spese_dedicata_a_te_${todayIso()}.csv`);
+            showToast("Report CSV scaricato.", "success");
+        }
+
+        // Importa backup JSON
         function importBackupJSON() {
-            const fileInput = document.getElementById('importFileInput');
+            const fileInput = document.getElementById("importFileInput");
             if (!fileInput.files || fileInput.files.length === 0) {
-                alert("Seleziona prima un file .json di backup.");
+                showToast("Seleziona prima un file .json di backup.", "error");
                 return;
             }
 
             const file = fileInput.files[0];
             const reader = new FileReader();
 
-            reader.onload = function(e) {
+            reader.onload = e => {
                 try {
-                    const importedState = JSON.parse(e.target.result);
-                    if (importedState && typeof importedState.initialBudget === 'number' && Array.isArray(importedState.transactions)) {
-                        state = importedState;
-                        saveData();
-                        updateUI();
-                        closeSettingsModal();
-                        alert("Backup ripristinato con successo!");
-                    } else {
-                        alert("Il file selezionato non ha un formato valido.");
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || typeof parsed.initialBudget !== "number" || !Array.isArray(parsed.transactions)) {
+                        showToast("Il file JSON non contiene una struttura valida.", "error");
+                        return;
                     }
+
+                    state.initialBudget = Math.max(0, parsed.initialBudget);
+                    state.transactions = parsed.transactions.map(item => ({
+                        id: item.id || Date.now() + Math.random(),
+                        amount: parseFloat(item.amount) || 0,
+                        category: item.category === "Carburanti" ? "Carburante" : (item.category || "Alimentari"),
+                        merchant: typeof item.merchant === "string" ? item.merchant : "",
+                        date: item.date || todayIso()
+                    }));
+
+                    saveData();
+                    cancelEditExpense();
+                    updateUI();
+                    closeSettingsModal();
+                    fileInput.value = "";
+                    showToast("Backup ripristinato con successo.", "success");
                 } catch (err) {
-                    alert("Errore nella lettura del file. Assicurati che sia un file JSON valido.");
+                    showToast("Errore durante la lettura del file JSON.", "error");
                 }
             };
 
             reader.readAsText(file);
         }
 
-        // CHART.JS INIZIALIZZAZIONE E AGGIORNAMENTO
+        // Scarica icona SVG
+        function downloadIconSVG() {
+            triggerDownload(APP_ICON_DATA_URI, "icon-dedicata-a-te.svg");
+            showToast("Icona SVG scaricata.", "success");
+        }
+
+        // Scarica icona PNG 512x512 renderizzata da SVG
+        function downloadIconPNG() {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement("canvas");
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, 512, 512);
+                const pngUrl = canvas.toDataURL("image/png");
+                triggerDownload(pngUrl, "icon-dedicata-a-te-512.png");
+                showToast("Icona PNG 512x512 scaricata.", "success");
+            };
+            img.onerror = () => {
+                showToast("Impossibile generare il file PNG in questo browser.", "error");
+            };
+            img.src = APP_ICON_DATA_URI;
+        }
+
+        function triggerDownload(href, filename) {
+            const link = document.createElement("a");
+            link.href = href;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
+
+        // Grafico a ciambella Chart.js
         function initChart() {
-            const ctx = document.getElementById('budgetChart').getContext('2d');
-            chartInstance = new Chart(ctx, {
-                type: 'doughnut',
+            const ctxEl = document.getElementById("budgetChart");
+            if (!ctxEl || typeof Chart === "undefined") return;
+
+            chartInstance = new Chart(ctxEl.getContext("2d"), {
+                type: "doughnut",
                 data: {
-                    labels: ['Residuo', 'Speso'],
+                    labels: ["Residuo", "Speso"],
                     datasets: [{
                         data: [state.initialBudget, 0],
-                        backgroundColor: ['#003366', '#f59e0b'],
+                        backgroundColor: ["#003366", "#f59e0b"],
                         borderWidth: 2,
-                        borderColor: '#ffffff'
+                        borderColor: "#ffffff"
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    cutout: "70%",
                     plugins: {
                         legend: { display: false },
                         tooltip: {
                             callbacks: {
-                                label: function(context) {
-                                    return ` ${context.label}: € ${context.raw.toFixed(2)}`;
-                                }
+                                label: ctx => ` ${ctx.label}: ${formatCurrency(ctx.raw)}`
                             }
                         }
-                    },
-                    cutout: '70%'
+                    }
                 }
             });
         }
 
         function updateChart(remaining, spent) {
-            if (chartInstance) {
-                chartInstance.data.datasets[0].data = [
-                    remaining > 0 ? remaining : 0, 
-                    spent
-                ];
-                chartInstance.update();
-            }
+            if (!chartInstance) return;
+            chartInstance.data.datasets[0].data = [Math.max(remaining, 0), Math.max(spent, 0)];
+            chartInstance.update();
         }
 
-        // UTILITY FORMATTAZIONE
-        function formatCurrency(amount) {
-            return new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(amount);
+        // Banner avviso non bloccante
+        function showToast(message, type = "info") {
+            const banner = document.getElementById("toastBanner");
+            const inner = document.getElementById("toastInner");
+            const text = document.getElementById("toastText");
+
+            text.textContent = message;
+
+            if (type === "success") {
+                inner.className = "rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between shadow-sm border bg-emerald-50 text-emerald-900 border-emerald-200";
+            } else if (type === "error") {
+                inner.className = "rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between shadow-sm border bg-red-50 text-red-900 border-red-200";
+            } else {
+                inner.className = "rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between shadow-sm border bg-blue-50 text-blue-900 border-blue-200";
+            }
+
+            banner.classList.remove("hidden");
+            lucide.createIcons();
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                hideToast();
+            }, 4000);
+        }
+
+        function hideToast() {
+            document.getElementById("toastBanner").classList.add("hidden");
+        }
+
+        // Utility formattazione e sicurezza HTML
+        function formatCurrency(val) {
+            const num = Number(val) || 0;
+            return new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(num);
         }
 
         function formatDate(dateStr) {
-            if (!dateStr) return '';
-            const parts = dateStr.split('-');
+            if (!dateStr) return "";
+            const parts = String(dateStr).split("-");
             if (parts.length === 3) {
                 return `${parts[2]}/${parts[1]}/${parts[0]}`;
             }
             return dateStr;
         }
 
+        function todayIso() {
+            return new Date().toISOString().split("T")[0];
+        }
+
         function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, function(m) {
-                return {
-                    '&': '&amp;',
-                    '<': '&lt;',
-                    '>': '&gt;',
-                    '"': '&quot;',
-                    "'": '&#039;'
-                }[m];
-            });
+            return String(str).replace(/[&<>"']/g, m => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[m]));
         }
     </script>
 </body>
